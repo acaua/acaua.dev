@@ -2,6 +2,7 @@
   "name": "acaua.dev",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,7 +13,8 @@
     "type-check": "astro check",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fontsource/pt-mono": "^6.0.0",
