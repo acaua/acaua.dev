@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+
+import type { Project } from "../data/projects";
+
+type Props = { project: Project };
+
+const { project } = Astro.props;
+// The whole card opens the site if there is one, otherwise the GitHub repo.
+const mainHref = project.site ?? project.github ?? "";
+const showGithubLink = Boolean(project.site && project.github);
+---
+
+<article class="relative flex flex-col gap-3">
+  <!-- Decorative: the name is printed right below, so screen readers skip the image. -->
+  <Image
+    src={project.screenshot}
+    alt=""
+    class="aspect-video w-full rounded object-cover"
+  />
+
+  <h2 class="font-[PT_Mono] text-xl tracking-wide">
+    <a
+      href={mainHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="after:absolute after:inset-0 hover:underline"
+    >
+      {project.name}
+    </a>
+  </h2>
+
+  <p class="text-sm">{project.description}</p>
+
+  {showGithubLink && (
+    <a
+      href={project.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="relative z-10 w-fit font-[PT_Mono] text-sm underline"
+    >
+      GitHub
+    </a>
+  )}
+</article>

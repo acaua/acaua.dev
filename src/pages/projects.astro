@@ -1,0 +1,33 @@
+---
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Projects | Acauã Sperl de Faria"
+  description="Coding projects by Acauã Sperl de Faria"
+>
+  <main class="flex min-h-screen justify-center p-4">
+    <div class="w-full max-w-4xl space-y-10 py-8">
+      <header class="flex items-baseline justify-between gap-4">
+        <h1 class="font-[PT_Mono] text-3xl tracking-wide">Projects</h1>
+        <a href="/" class="font-[PT_Mono] text-sm underline">
+          Back to home
+        </a>
+      </header>
+
+      {projects.length === 0 ? (
+        <p class="text-sm">No projects yet.</p>
+      ) : (
+        <ul class="grid grid-cols-1 gap-10 md:grid-cols-2">
+          {projects.map((project) => (
+            <li>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </main>
+</Layout>
